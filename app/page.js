@@ -1,69 +1,112 @@
-import Image from "next/image";
-
+import Link from "next/link";
+import { business as b, services, faq } from "./data";
+import { Icon, Label, Whats, Photo, Contact, meta } from "./shared";
+import { Cards } from "./posts";
+export const metadata = meta(
+  "İstanbul Peyzaj Tasarımı ve Bahçe Bakımı",
+  "İstanbul’da bahçe tasarımı, bitkilendirme, otomatik sulama ve mevsimlik bakım için Panay Peyzaj ile projenizi konuşun.",
+  "/",
+);
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
+    <>
+      <section className="hero">
+        <Photo id="bahce-ana" priority />
+        <div className="wrap">
+          <Label>İstanbul · Peyzaj tasarımı ve uygulama</Label>
+          <h1>
+            Bahçeniz, evinizin
+            <br />
+            <em>bir parçası.</em>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p>
+            Bahçenizi nasıl kullanacağınızı dinliyor, ilk çizimden mevsimlik
+            bakıma kadar her adımı birlikte planlıyoruz.
           </p>
+          <div className="flex flex-wrap gap-4">
+            <Whats hero />
+            <a className="btn" href="#hizmetler">
+              Hizmetleri İncele <Icon name="down" />
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+      <section className="wrap section split">
+        <Photo id="bitki-dikimi" />
+        <div>
+          <Label>Hakkımızda</Label>
+          <h2>
+            Her bahçe, kendi
+            <br />
+            koşullarında <em>gelişir.</em>
+          </h2>
+          <p>
+            Sabah güneşinin nereye düştüğüne, toprağın suyu nasıl tuttuğuna
+            bakıyoruz. Bahçede geçirdiğiniz zamanı ve bakıma ayırabileceğiniz
+            saatleri dinliyor, yolları ve bitkileri buna göre seçiyoruz.
+          </p>
+          <Link className="more" href="/hakkimizda">
+            Bizi tanıyın <Icon />
+          </Link>
         </div>
-      </main>
-    </div>
+      </section>
+      <section id="hizmetler" className="tint">
+        <div className="wrap section split">
+          <div>
+            <Label>Hizmetlerimiz</Label>
+            <h2>Keşiften bakıma</h2>
+            {services.map((s, i) => (
+              <Link key={s.id} className="row" href={"/hizmetlerimiz#" + s.id}>
+                <small>0{i + 1}</small>
+                <div>
+                  {s.title}
+                  <p>{s.benefit}</p>
+                </div>
+                <Icon />
+              </Link>
+            ))}
+          </div>
+          <Photo id={9} />
+        </div>
+      </section>
+      <Contact>
+        Bahçeniz için nereden başlayacağınızı birlikte belirleyelim. Alanın
+        birkaç fotoğrafını ve bulunduğunuz ilçeyi WhatsApp’tan
+        paylaşabilirsiniz.
+      </Contact>
+      <section className="wrap section">
+        <Label>Çalışmalarımız</Label>
+        <div className="stats grid grid-cols-2 md:grid-cols-4">
+          {b.stats.map(([n, l]) => (
+            <div key={n}>
+              <strong>{n}</strong>
+              {l}
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="wrap section border-t border-black/15">
+        <div className="flex justify-between items-baseline flex-wrap mb-8">
+          <h2>Bahçe Notları</h2>
+          <Link className="more" href="/blog">
+            Tüm yazılar <Icon />
+          </Link>
+        </div>
+        <Cards ids={[0, 2, 5]} />
+      </section>
+      <section className="wrap section border-t border-black/15">
+        <h2>Sık Sorulan Sorular</h2>
+        {faq.map(([q, a]) => (
+          <details key={q}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </section>
+      <Contact dark>
+        Aklınızda hâlâ bir soru mu var? Tasarım, uygulama veya bakım için
+        ekibimizle görüşün.
+      </Contact>
+    </>
   );
 }
