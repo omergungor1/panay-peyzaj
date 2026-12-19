@@ -373,7 +373,7 @@ footer {
   gap: 4%;
   margin-bottom: 45px;
 }
-.foot > div > *:not(.brand, .actions),
+.foot > div > *:not(.brand, .actions, .flex),
 .details > span,
 .details > a {
   display: block;
