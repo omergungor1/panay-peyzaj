@@ -1,6 +1,7 @@
 @import "tailwindcss";
 :root {
   --green: #073829;
+  --tangerine: #f28c28;
   --paper: #faf6ec;
   --rule: #07382930;
   --serif: Georgia, "Times New Roman", serif;
@@ -103,10 +104,10 @@ header .wrap {
 }
 #links > a {
   padding: 7px 0;
-  border-bottom: 1px solid transparent;
+  border-bottom: 2px solid transparent;
 }
 #links > a:is([aria-current], :hover) {
-  border-color: currentColor;
+  border-color: var(--tangerine);
 }
 .toggle,
 #links .actions,
@@ -162,11 +163,16 @@ header .wrap {
   width: 26px;
   height: 26px;
 }
+.floating .call {
+  background: var(--tangerine);
+  color: var(--green);
+}
 .floating .wa {
   background: #16874d;
 }
 .floating .btn:hover {
   background: #275c44;
+  color: white;
 }
 .end .floating,
 body:has(.toggle[aria-expanded="true"]) .floating {
@@ -249,6 +255,18 @@ img {
 }
 .label svg {
   flex: none;
+  color: var(--tangerine);
+  stroke-width: 1.4;
+}
+.dark .call svg,
+.prose li::marker,
+.crumbs span::after {
+  color: var(--tangerine);
+}
+.crumbs span::after {
+  content: "/";
+  margin-inline: 0.85em;
+  font-weight: bold;
 }
 .section {
   padding-block: clamp(60px, 6.4vw, 105px);
@@ -272,7 +290,7 @@ img {
   gap: 15px;
   font-weight: 600;
   padding-block: 9px;
-  border-bottom: 1px solid;
+  border-bottom: 2px solid var(--tangerine);
 }
 .more:hover,
 .cards a:hover h3,

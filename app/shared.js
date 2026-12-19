@@ -266,7 +266,7 @@ export function Crumbs({ title, blog = false }) {
       {items.map(([name, path]) =>
         path ? (
           <span key={path}>
-            <Link href={path}>{name}</Link>　/　
+            <Link href={path}>{name}</Link>
           </span>
         ) : (
           name
