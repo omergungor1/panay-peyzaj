@@ -1,16 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import "./globals.css";
 import Link from "next/link";
-import { business as b, origin, nav, services } from "./data";
+import { business as b, origin, shareOrigin, nav, services } from "./data";
 import { Actions, Details, Schema } from "./shared";
 import { Navigation } from "./interactive";
 export const metadata = {
-  metadataBase: new URL(
-    origin ||
-      (process.env.VERCEL_URL
-        ? "https://" + process.env.VERCEL_URL
-        : "http://localhost:" + (process.env.PORT || 3000)),
-  ),
+  metadataBase: new URL(shareOrigin),
   robots: { index: !!origin, follow: !!origin },
 };
 async function Year() {

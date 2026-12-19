@@ -2,7 +2,7 @@ import { meta, Crumbs } from "../shared";
 import { Filter } from "../interactive";
 import { posts, Card } from "../posts";
 export const metadata = meta(
-  "Blog | Bahçe Notları",
+  "Bahçe Notları",
   "Bahçe tasarımı, sulama, mevsimlik bakım ve bitki seçimi hakkında örnekler ve pratik kontrol listeleri.",
   "/blog",
 );

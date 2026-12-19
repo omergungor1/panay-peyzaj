@@ -1,5 +1,6 @@
 export const business = {
   name: "Panay Peyzaj",
+  representative: "Ersin Yavaş",
   phone: "+90 530 180 06 96",
   message: "Merhaba, Panay Peyzaj’dan bahçem için bilgi almak istiyorum.",
   coverage:
@@ -22,11 +23,21 @@ export const business = {
   social: { YouTube: "", Instagram: "", LinkedIn: "" },
 };
 const domain = process.env.SITE_URL?.replace(/\/$/, "");
+const site = /^https:\/\/[a-z0-9.-]+\.[a-z]+$/i.test(domain) ? domain : null;
+const deployment =
+  process.env.VERCEL_ENV === "production"
+    ? process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
+    : process.env.VERCEL_URL;
+export const shareOrigin =
+  (process.env.VERCEL_ENV !== "preview" && site) ||
+  (deployment && "https://" + deployment) ||
+  site ||
+  "http://localhost:" + (process.env.PORT || 3000);
 export const origin =
   process.env.LAUNCH === "true" &&
   (!process.env.VERCEL || process.env.VERCEL_ENV === "production") &&
-  /^https:\/\/[a-z0-9.-]+\.[a-z]+$/i.test(domain)
-    ? domain
+  site
+    ? site
     : null;
 export const nav = {
   "/": "Ana Sayfa",

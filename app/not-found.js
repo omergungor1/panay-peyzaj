@@ -1,5 +1,6 @@
 import Link from "next/link";
-export const metadata = { title: "Sayfa bulunamadı" };
+import { business } from "./data";
+export const metadata = { title: business.name + " | Sayfa bulunamadı" };
 export default function Missing() {
   return (
     <div className="wrap section">

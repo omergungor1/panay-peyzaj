@@ -3,8 +3,8 @@ import { business as b, services, faq } from "./data";
 import { Icon, Label, Whats, Photo, Contact, meta } from "./shared";
 import { Cards } from "./posts";
 export const metadata = meta(
-  "İstanbul Peyzaj Tasarımı ve Bahçe Bakımı",
-  "İstanbul’da bahçe tasarımı, bitkilendirme, otomatik sulama ve mevsimlik bakım için Panay Peyzaj ile projenizi konuşun.",
+  "Bahçe Tasarımı, Uygulama ve Bakım",
+  "İstanbul merkezli ekibimizle bahçenizi ilk çizimden bitkilendirmeye, otomatik sulamadan mevsimlik bakıma kadar birlikte planlayalım.",
   "/",
 );
 export default function Home() {

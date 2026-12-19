@@ -5,5 +5,21 @@ export default function robots() {
         rules: { userAgent: "*", allow: "/" },
         sitemap: origin + "/sitemap.xml",
       }
-    : { rules: { userAgent: "*", disallow: "/" } };
+    : {
+        rules: [
+          {
+            userAgent: [
+              "WhatsApp",
+              "facebookexternalhit",
+              "Twitterbot",
+              "LinkedInBot",
+              "TelegramBot",
+              "Slackbot",
+              "Discordbot",
+            ],
+            allow: "/",
+          },
+          { userAgent: "*", disallow: "/" },
+        ],
+      };
 }

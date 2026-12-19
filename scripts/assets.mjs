@@ -25,11 +25,26 @@ for (const file of readdirSync(dir + "/web")) {
       .resize(768, 680, { position: "right" })
       .webp({ quality: 76 })
       .toFile(out + "/mobile.webp");
+    const logo = await sharp(dir + "/panay-logo.jpeg")
+      .trim({ threshold: 32 })
+      .resize({ height: 354 })
+      .extend({ top: 68, bottom: 88, left: 70, right: 70, background: "#fff" })
+      .png()
+      .toBuffer();
+    const mask = Buffer.from(
+      '<svg width="510" height="510"><circle cx="255" cy="255" r="255" fill="white"/></svg>',
+    );
+    const badge = await sharp(logo)
+      .resize(510, 510, { fit: "contain", background: "#fff" })
+      .composite([{ input: mask, blend: "dest-in" }])
+      .png()
+      .toBuffer();
     await source
       .clone()
       .resize(1200, 630)
-      .jpeg({ quality: 82 })
-      .toFile(out + "/share.jpg");
+      .composite([{ input: badge }])
+      .jpeg({ quality: 78, mozjpeg: true })
+      .toFile(out + "/panay-peyzaj.jpg");
   }
 }
 const mark = sharp(dir + "/panay-amblem.png");

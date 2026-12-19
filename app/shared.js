@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { business as b, origin, topics } from "./data";
+import { business as b, origin, shareOrigin, topics } from "./data";
 const paths = {
   call: "M7 3H4Q2 3 3 8Q6 19 17 21Q21 22 21 19V16L16 14L14 16Q10 14 8 10L10 8Z",
   wa: "M3 21L4.4 16.6A9.4 9.4 0 1 1 7.6 20Z M9 7L10.6 10L9.6 11Q10.6 13.4 13.3 14.3L14.4 13.2L17 14.6Q16 18.6 10 14.5Q5.2 10 8 7Z",
@@ -84,9 +84,15 @@ export function Actions({ variant = "" }) {
     </div>
   );
 }
-export function Details() {
+export function Details({ showRepresentative = false }) {
   return (
     <div className="details">
+      {showRepresentative && (
+        <div className="mb-4 border-b border-current/20 pb-4">
+          <span className="text-sm">Yetkili</span>
+          <h2 className="text-3xl">{b.representative}</h2>
+        </div>
+      )}
       <a href={"tel:" + phone}>{b.phone}</a>
       {b.emailConfirmed ? (
         <a href={"mailto:" + b.email}>{b.email}</a>
@@ -134,7 +140,7 @@ export function Contact({ children, dark, expanded }) {
         </div>
         <Actions />
       </div>
-      {expanded && <Details />}
+      {expanded && <Details showRepresentative />}
     </section>
   );
 }
@@ -196,24 +202,26 @@ export function Photo({ id, priority = false, card = false, wide = false }) {
   );
 }
 export function meta(title, description, path, article = false) {
-  const full = title + " | " + b.name;
+  const full = b.name + " | " + title;
   const image = {
-    url: (origin || "") + "/media/share.jpg",
+    url: shareOrigin + "/media/panay-peyzaj.jpg",
+    type: "image/jpeg",
     width: 1200,
     height: 630,
-    alt: "Zeytin ağaçlı bahçe",
+    alt: b.name + " logosu ve zeytin ağaçlı bahçe",
   };
   return {
     title: full,
     description,
     ...(origin && { alternates: { canonical: origin + path } }),
     openGraph: {
+      siteName: b.name,
       title: full,
       description,
       locale: "tr_TR",
       type: article ? "article" : "website",
       images: [image],
-      ...(origin && { url: origin + path }),
+      url: shareOrigin + path,
     },
     twitter: {
       card: "summary_large_image",
