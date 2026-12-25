@@ -2,6 +2,7 @@
 :root {
   --green: #073829;
   --tangerine: #f28c28;
+  --tangerine-ink: #b4540c;
   --paper: #faf6ec;
   --rule: #07382930;
   --serif: Georgia, "Times New Roman", serif;
@@ -132,7 +133,6 @@ header .wrap {
   white-space: nowrap;
 }
 .wa,
-.pill[aria-pressed="true"],
 .pill:hover {
   background: var(--green);
   color: var(--paper);
@@ -162,10 +162,6 @@ header .wrap {
 .floating svg {
   width: 26px;
   height: 26px;
-}
-.floating .call {
-  background: var(--tangerine);
-  color: var(--green);
 }
 .floating .wa {
   background: #16874d;
@@ -234,7 +230,6 @@ img {
   padding: 0 25px;
   font-size: 16px;
 }
-.hero .wa,
 .dark .wa {
   color: var(--green);
   background: var(--paper);
@@ -243,6 +238,19 @@ img {
 .hero .btn:hover,
 .dark .btn:hover {
   background: #e2ebcf;
+  color: var(--green);
+}
+.actions .call,
+.hero .wa,
+.pill[aria-pressed="true"] {
+  background: var(--tangerine);
+  border-color: var(--tangerine);
+  color: var(--green);
+}
+.actions .call:hover,
+.hero .wa:hover {
+  background: #ffac55;
+  border-color: #ffac55;
   color: var(--green);
 }
 .label {
@@ -256,9 +264,17 @@ img {
 .label svg {
   flex: none;
   color: var(--tangerine);
+  fill: currentColor;
   stroke-width: 1.4;
 }
-.dark .call svg,
+.label svg circle {
+  fill: var(--green);
+}
+.more svg,
+.row svg,
+summary:after {
+  color: var(--tangerine-ink);
+}
 .prose li::marker,
 .crumbs span::after {
   color: var(--tangerine);
